@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الاختبارات الإلكتروني - المرحلة الثانوية</title>
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --secondary-orange: #FFB74D;
+            --light-orange: #FFE0B2;
+            --dark-orange: #F57C00;
+            --primary-yellow: #FFEB3B;
+            --secondary-yellow: #FFF9C4;
+            --primary-red: #F44336;
+            --secondary-red: #FFCDD2;
+            --primary-blue: #2196F3;
+            --secondary-blue: #90CAF9;
+            --primary-green: #4CAF50;
+            --secondary-green: #A5D6A7;
+            --primary-purple: #9C27B0;
+            --secondary-purple: #CE93D8;
+            --primary-teal: #009688;
+            --secondary-teal: #80CBC4;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .grade-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .first-grade {
+            border-top: 8px solid var(--primary-orange);
+        }
+        
+        .second-grade {
+            border-top: 8px solid var(--primary-orange);
+        }
+        
+        .grade-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .first-grade .grade-icon {
+            color: var(--primary-orange);
+        }
+        
+        .second-grade .grade-icon {
+            color: var(--primary-orange);
+        }
+        
+        .grade-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        .grade-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-orange);
+        }
+        
+        .subscription-info {
+            background-color: var(--secondary-yellow);
+            border: 2px solid var(--primary-orange);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .subscription-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+        }
+        
+        .subscription-link {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .subscription-link:hover {
+            background-color: var(--dark-orange);
+        }
+        
+        .login-form {
+            background-color: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-orange);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* دوائر الوحدات */
+        .units-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .unit-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+        }
+        
+        .unit-circle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+        
+        .unit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .unit-title {
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+        
+        /* تبويبات الرياضيات */
+        .math-tabs {
+            background-color: white;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .tabs-header {
+            display: flex;
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .tab-btn.active {
+            background-color: rgba(255,255,255,0.3);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .tab-pane iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tab-description {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--light-orange);
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        /* محتوى التفاضل المحسن */
+        .differentiation-content {
+            padding: 20px;
+        }
+        
+        .derivation-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .derivation-section h3 {
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-orange);
+        }
+        
+        .rule-card {
+            background: var(--light-orange);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        .rule-title {
+            font-weight: bold;
+            color: var(--dark-orange);
+            margin-bottom: 5px;
+        }
+        
+        .rule-formula {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        .example-box {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid var(--secondary-orange);
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin-bottom: 8px;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-number {
+            background-color: var(--primary-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            margin-top: 15px;
+        }
+        
+        .option {
+            display: block;
+            margin-bottom: 10px;
+            padding: 12px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option:hover {
+            background-color: var(--secondary-yellow);
+        }
+        
+        .option.selected {
+            background-color: var(--secondary-orange);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin: 20px 0;
+        }
+        
+        .result-message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-btn {
+            background-color: #6c757d;
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        /* تصميم بنك الأسئلة */
+        .question-bank {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .question-bank h3 {
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-orange);
+        }
+        
+        .question-bank-link {
+            display: block;
+            background-color: var(--secondary-orange);
+            color: var(--dark-orange);
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .question-bank-link:hover {
+            background-color: var(--primary-orange);
+            color: white;
+        }
+        
+        .no-content-message {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .grade-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .unit-circle {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .unit-icon {
+                font-size: 2rem;
+            }
+            
+            .unit-title {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الصفحة الرئيسية -->
+    <div id="home-page">
+        <header>
+            <div class="container">
+                <h1>نظام الاختبارات الإلكتروني</h1>
+                <p>للمرحلة الثانوية - قسمي أول وثاني ثانوي</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="subscription-info">
+                <h3>للاشتراك في النظام</h3>
+                <p>للاستفادة من جميع محتويات بنك الأسئلة للعام الدراسي</p>
+                <a href="https://wtsi.me/962777329430" class="subscription-link" target="_blank">
+                    اضغط هنا للاشتراك عبر الواتساب
+                </a>
+                <p>الاشتراك: 5 دنانير أردنية</p>
+            </div>
+            
+            <div class="main-menu">
+                <div class="grade-card first-grade">
+                    <div class="grade-icon">📚</div>
+                    <h2>أول ثانوي</h2>
+                    <p>اختبارات الصف الأول الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('first')">الدخول إلى الاختبارات</button>
+                </div>
+                
+                <div class="grade-card second-grade">
+                    <div class="grade-icon">🎓</div>
+                    <h2>ثاني ثانوي</h2>
+                    <p>اختبارات الصف الثاني الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('second')">الدخول إلى الاختبارات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1>تفعيل النظام</h1>
+                <p>أدخل كود التفعيل للدخول إلى النظام</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="subscription-info">
+                <h3>للحصول على كود التفعيل</h3>
+                <p>يبدأ كود التفعيل من ZARA100 إلى ما لا نهاية</p>
+                <a href="https://wtsi.me/962777329430" class="subscription-link" target="_blank">
+                    اضغط هنا للاشتراك عبر الواتساب
+                </a>
+                <p>الاشتراك: 5 دنانير أردنية</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>تفعيل النظام</h2>
+                <div class="form-group">
+                    <label for="activation-code">كود التفعيل</label>
+                    <input type="text" id="activation-code" placeholder="أدخل كود التفعيل (مثال: ZARA100)">
+                </div>
+                <button class="btn" style="width: 100%;" onclick="activateSystem()">تفعيل النظام</button>
+                <p id="activation-message" style="text-align: center; margin-top: 15px; color: red;"></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة اختيار المادة -->
+    <div id="subjects-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1 id="subjects-title">اختيار المادة</h1>
+                <p id="subjects-subtitle">اختر المادة التي تريد أداء الاختبار فيها</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="subjects-grid" id="subjects-container">
+                <!-- سيتم تعبئة المواد ديناميكيًا -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToHomePage()">العودة إلى الصفحة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة الوحدات الجديدة -->
+    <div id="units-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1 id="units-title">وحدات المادة</h1>
+                <p id="units-subtitle">اختر الوحدة التي تريد دراستها</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="units-container" id="units-list">
+                <!-- سيتم تعبئة الوحدات ديناميكيًا -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn back-btn" onclick="goToSubjectsPage()">العودة إلى المواد</button>
+                <button class="btn" onclick="goToHomePage()">العودة إلى الصفحة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة الرياضيات المتقدمة -->
+    <div id="math-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1>الرياضيات - ثاني ثانوي</h1>
+                <p>محتوى متقدم وشامل لجميع موضوعات الرياضيات</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="math-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="openMathTab('derivation')">التفاضل وتطبيقاته</button>
+                    <button class="tab-btn" onclick="openMathTab('integration')">التكامل</button>
+                    <button class="tab-btn" onclick="openMathTab('algebra')">الجبر</button>
+                    <button class="tab-btn" onclick="openMathTab('geometry')">الهندسة</button>
+                    <button class="tab-btn" onclick="openMathTab('tests')">الاختبارات</button>
+                </div>
+                
+                <div class="tab-content">
+                    <!-- تبويب التفاضل وتطبيقاته -->
+                    <div id="derivation" class="tab-pane active">
+                        <div class="tab-description">
+                            <h3>التفاضل وتطبيقاته</h3>
+                            <p>في هذا القسم ستتعلم قواعد الاشتقاق الأساسية والمتقدمة مع أمثلة تطبيقية وتمارين تفاعلية.</p>
+                        </div>
+                        
+                        <div class="differentiation-content">
+                            <div class="derivation-section">
+                                <h3>قواعد الاشتقاق الأساسية</h3>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">قاعدة القوة</div>
+                                    <div class="rule-formula">d/dx(xⁿ) = n·xⁿ⁻¹</div>
+                                    <div class="example-box">
+                                        <div class="example-title">مثال:</div>
+                                        <div>إذا كانت f(x) = x³</div>
+                                        <div class="rule-formula">f'(x) = 3x²</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">قاعدة الجمع والطرح</div>
+                                    <div class="rule-formula">d/dx[f(x) ± g(x)] = f'(x) ± g'(x)</div>
+                                    <div class="example-box">
+                                        <div class="example-title">مثال:</div>
+                                        <div>إذا كانت f(x) = x² + 3x</div>
+                                        <div class="rule-formula">f'(x) = 2x + 3</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">قاعدة الضرب</div>
+                                    <div class="rule-formula">d/dx[f(x)·g(x)] = f'(x)·g(x) + f(x)·g'(x)</div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">قاعدة القسمة</div>
+                                    <div class="rule-formula">d/dx[f(x)/g(x)] = [f'(x)·g(x) - f(x)·g'(x)] / [g(x)]²</div>
+                                </div>
+                            </div>
+                            
+                            <div class="derivation-section">
+                                <h3>مشتقات الدوال المثلثية</h3>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">مشتقة الجيب</div>
+                                    <div class="rule-formula">d/dx(sin x) = cos x</div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">مشتقة جيب التمام</div>
+                                    <div class="rule-formula">d/dx(cos x) = -sin x</div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">مشتقة الظل</div>
+                                    <div class="rule-formula">d/dx(tan x) = sec² x</div>
+                                </div>
+                            </div>
+                            
+                            <div class="derivation-section">
+                                <h3>التطبيقات العملية للتفاضل</h3>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">إيجاد الميل</div>
+                                    <div class="example-box">
+                                        <div class="example-title">مثال:</div>
+                                        <div>أوجد ميل المنحنى y = x² عند النقطة (2,4)</div>
+                                        <div>الحل: y' = 2x</div>
+                                        <div>الميل عند x=2 هو: 2×2 = 4</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="rule-card">
+                                    <div class="rule-title">القيم القصوى والمعدومة</div>
+                                    <div class="example-box">
+                                        <div class="example-title">مثال:</div>
+                                        <div>أوجد القيم القصوى للدالة f(x) = x³ - 3x</div>
+                                        <div>الحل: f'(x) = 3x² - 3</div>
+                                        <div>نحل المعادلة: 3x² - 3 = 0 → x = ±1</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب التكامل -->
+                    <div id="integration" class="tab-pane">
+                        <div class="tab-description">
+                            <h3>التكامل</h3>
+                            <p>استكشف عالم التكامل بأنواعه المختلفة وتطبيقاته في حل المسائل الرياضية المعقدة.</p>
+                        </div>
+                        <div style="text-align: center; padding: 50px;">
+                            <h3>محتويات التكامل قيد التطوير</h3>
+                            <p>سيتم إضافة محتوى التكامل قريباً</p>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الجبر -->
+                    <div id="algebra" class="tab-pane">
+                        <div class="tab-description">
+                            <h3>الجبر</h3>
+                            <p>تعمق في مفاهيم الجبر المتقدم بما في ذلك المعادلات والمتباينات والدوال والمصفوفات.</p>
+                        </div>
+                        <div style="text-align: center; padding: 50px;">
+                            <h3>محتويات الجبر قيد التطوير</h3>
+                            <p>سيتم إضافة محتوى الجبر قريباً</p>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الهندسة -->
+                    <div id="geometry" class="tab-pane">
+                        <div class="tab-description">
+                            <h3>الهندسة</h3>
+                            <p>ادرس الهندسة التحليلية والإقليدية بمستوياتها المختلفة وتطبيقاتها في الحياة الواقعية.</p>
+                        </div>
+                        <div style="text-align: center; padding: 50px;">
+                            <h3>محتويات الهندسة قيد التطوير</h3>
+                            <p>سيتم إضافة محتوى الهندسة قريباً</p>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الاختبارات -->
+                    <div id="tests" class="tab-pane">
+                        <div class="tab-description">
+                            <h3>اختبارات الرياضيات</h3>
+                            <p>سيتم إضافة اختبارات الرياضيات قريباً</p>
+                        </div>
+                        <div class="no-content-message">
+                            <h3>لا توجد اختبارات متاحة حالياً</h3>
+                            <p>سيتم إضافة اختبارات الرياضيات في تحديثات قادمة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goToSubjectsPage()">العودة إلى صفحة المواد</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة بنك الأسئلة لوحدة القيم الإنسانية -->
+    <div id="question-bank-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1 id="question-bank-title">بنك أسئلة</h1>
+                <p id="question-bank-subtitle">مادة العلوم الحياتية - الصف الثاني الثانوي</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="question-bank">
+                <h3 id="question-bank-unit">بنك الأسئلة لوحدة كيمياء الحياة</h3>
+                <p>اختر أحد الروابط التالية للوصول إلى بنك الأسئلة:</p>
+                
+                <div id="question-bank-links">
+                    <!-- سيتم تعبئة الروابط ديناميكيًا -->
+                </div>
+                
+                <p style="margin-top: 20px; color: #666;">
+                    يمكنك استخدام هذه الروابط للوصول إلى بنوك الأسئلة والتدرب على الاختبارات المختلفة.
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn back-btn" onclick="goToUnitsPage()">العودة إلى الوحدات</button>
+                <button class="btn" onclick="goToSubjectsPage()">العودة إلى المواد</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة الاختبار -->
+    <div id="quiz-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1 id="quiz-title">اختبار</h1>
+                <p id="quiz-subtitle">أجب عن جميع الأسئلة ثم اضغط إنهاء</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" id="quiz-progress"></div>
+            </div>
+            
+            <div class="quiz-container" id="questions-container">
+                <!-- سيتم تعبئة الأسئلة ديناميكيًا -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" id="prev-btn" onclick="previousQuestion()">السابق</button>
+                <button class="btn" id="next-btn" onclick="nextQuestion()">التالي</button>
+                <button class="btn" id="finish-btn" onclick="finishQuiz()" style="display: none;">إنهاء الاختبار</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة النتائج -->
+    <div id="results-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1>نتيجة الاختبار</h1>
+                <p>تهانينا! لقد أكملت الاختبار بنجاح</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="result-container">
+                <h2 id="result-subject">نتيجة اختبار الرياضيات</h2>
+                <div class="result-score" id="result-score">0%</div>
+                <p class="result-message" id="result-message">حاول مرة أخرى</p>
+                
+                <div style="margin: 30px 0;">
+                    <p>عدد الأسئلة: <span id="total-questions">0</span></p>
+                    <p>الإجابات الصحيحة: <span id="correct-answers">0</span></p>
+                    <p>الإجابات الخاطئة: <span id="wrong-answers">0</span></p>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn" onclick="retakeQuiz()">إعادة الاختبار</button>
+                    <button class="btn" onclick="goToSubjectsPage()">اختيار مادة أخرى</button>
+                    <button class="btn" onclick="goToHomePage()">العودة للصفحة الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>نظام الاختبارات الإلكتروني للمرحلة الثانوية - جميع الحقوق محفوظة &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات النظام
+        const subjectsData = {
+            first: [
+                { id: 1, name: "تاريخ الأردن", icon: "🏛️" },
+                { id: 2, name: "العربية لغتي", icon: "📖" },
+                { id: 3, name: "اللغة الإنجليزية", icon: "🔤" },
+                { id: 4, name: "التربية الإسلامية", icon: "🕌" }
+            ],
+            second: [
+                { id: 1, name: "الرياضيات", icon: "➗" },
+                { id: 2, name: "الفيزياء", icon: "⚛️" },
+                { id: 3, name: "الكيمياء", icon: "🧪" },
+                { id: 4, name: "العلوم الحياتية", icon: "🔬" },
+                { id: 5, name: "علوم الأرض والبيئة", icon: "🌍" },
+                { id: 6, name: "الرياضيات/الأعمال", icon: "📊" },
+                { id: 7, name: "اللغة الإنجليزية", icon: "🔤" },
+                { id: 8, name: "التربية الإسلامية", icon: "🕌" },
+                { id: 9, name: "جغرافيا", icon: "🗺️" },
+                { id: 10, name: "علوم النفس والاجتماع", icon: "🧠" },
+                { id: 11, name: "كتاب الأدب", icon: "📚" },
+                { id: 12, name: "كتاب النحو والصرف وموسيقا الشعر", icon: "🎵" },
+                { id: 13, name: "الثقافة المالية", icon: "💸" },
+                { id: 14, name: "التاريخ", icon: "📜" },
+                { id: 15, name: "الفلسفة", icon: "🤔" }
+            ]
+        };
+        
+        // بيانات الوحدات لكل مادة - محدثة بإضافة الوحدات الجديدة
+        const unitsData = {
+            "first": {
+                "تاريخ الأردن": [
+                    { id: 1, name: "الأردن في العصور القديمة", icon: "🏺" },
+                    { id: 2, name: "الأردن في العصور الإسلامية", icon: "🕌" },
+                    { id: 3, name: "الأردن في العصر الحديث", icon: "🏛️" }
+                ],
+                "العربية لغتي": [
+                    { id: 1, name: "القيم الإنسانية في القرآن", icon: "📖", hasQuestionBank: true },
+                    { id: 2, name: "في حب الوطن", icon: "❤️" },
+                    { id: 3, name: "أمراض العصر", icon: "🏥" },
+                    { id: 4, name: "الإعلام الرقمي", icon: "📱" },
+                    { id: 5, name: "التعليم التقني بوابة المستقبل", icon: "🔮" }
+                ],
+                "اللغة الإنجليزية": [
+                    { id: 1, name: "Get the message", icon: "💬" },
+                    { id: 2, name: "Looking ahead", icon: "🔭" },
+                    { id: 3, name: "Influences", icon: "👥" },
+                    { id: 4, name: "Inside story", icon: "📖" },
+                    { id: 5, name: "Making sense of the senses", icon: "👁️" }
+                ],
+                "التربية الإسلامية": [
+                    { id: 1, name: "واعتصموا بحبل الله جميعا", icon: "🕋" },
+                    { id: 2, name: "وجعلناكم شعوبا وقبائل لتعارفو", icon: "🤝" },
+                    { id: 3, name: "وقل جاء الحق وزهق الباطل", icon: "⚖️" },
+                    { id: 4, name: "لتسكنوا إليها", icon: "🏡" }
+                ]
+            },
+            "second": {
+                "الرياضيات": [
+                    { id: 1, name: "الاقترانات والمقادير الجبرية", icon: "𝑓" },
+                    { id: 2, name: "المتطابقات والمعادلات المثلثية", icon: "θ" },
+                    { id: 3, name: "التفاضل وتطبيقاته", icon: "𝑑" },
+                    { id: 4, name: "الأعداد المركبة", icon: "𝑖" }
+                ],
+                "الفيزياء": [
+                    { id: 1, name: "الزخم الخطي والتصادمات", icon: "⚡" },
+                    { id: 2, name: "الحركة الدورانية", icon: "🔄" },
+                    { id: 3, name: "الكهرباء السكونية", icon: "⚡" },
+                    { id: 4, name: "التيار الكهربائي", icon: "🔌" }
+                ],
+                "الكيمياء": [
+                    { id: 1, name: "حالات المادة", icon: "🧊" },
+                    { id: 2, name: "المحاليل", icon: "🧪" },
+                    { id: 3, name: "الاتزان الكيميائي", icon: "⚖️" },
+                    { id: 4, name: "الحموض والقواعد وتطبيقاتها", icon: "🧫" }
+                ],
+                "العلوم الحياتية": [
+                    { id: 1, name: "كيمياء الحياة", icon: "🧬", hasQuestionBank: true },
+                    { id: 2, name: "دورة الخلية وتصنيع البروتين", icon: "🔄" },
+                    { id: 3, name: "الوراثة", icon: "🧬" },
+                    { id: 4, name: "التكنولوجيا الحيوية", icon: "🔬" }
+                ],
+                "الرياضيات/الأعمال": [
+                    { id: 1, name: "المصفوفات", icon: "📊" },
+                    { id: 2, name: "الخوارزميات ونظرية المخططات", icon: "🔢" },
+                    { id: 3, name: "البرمجة الخطية", icon: "📈" }
+                ],
+                "اللغة الإنجليزية": [
+                    { id: 1, name: "01 Identity", icon: "👤" },
+                    { id: 2, name: "02 On the move", icon: "🚗" },
+                    { id: 3, name: "03 Hard sell", icon: "💼" },
+                    { id: 4, name: "04 Tastes", icon: "🍽️" },
+                    { id: 5, name: "05 Do your best", icon: "🏆" }
+                ],
+                "التربية الإسلامية": [
+                    { id: 1, name: "علاقة الإنسان بربه سبحانه", icon: "🕋" },
+                    { id: 2, name: "علاقة الإنسان بنفسه", icon: "🧘" },
+                    { id: 3, name: "علاقة الإنسان بمن حوله", icon: "🤝" }
+                ],
+                "الثقافة المالية": [
+                    { id: 1, name: "الدورة المحاسبية", icon: "📋" },
+                    { id: 2, name: "القوائم المالية", icon: "📊" },
+                    { id: 3, name: "التحليل المالي", icon: "📈" },
+                    { id: 4, name: "الأسواق المالية", icon: "💹" },
+                    { id: 5, name: "البنك المركزي الأردني", icon: "🏦" }
+                ],
+                "جغرافيا": [
+                    { id: 1, name: "أشكال سطح الأرض", icon: "🏔️" },
+                    { id: 2, name: "الجغرافيا السياسية", icon: "🗳️" },
+                    { id: 3, name: "جغرافيا السكان", icon: "👥" }
+                ],
+                "علوم النفس والاجتماع": [
+                    { id: 1, name: "مدخل إلى علم النفس ودراسة السلوك الفردي", icon: "🧠" },
+                    { id: 2, name: "الأسس البيولوجية للسلوك الإنساني", icon: "🧬" },
+                    { id: 3, name: "نمو الإنسان: المراحل والخصائص", icon: "👶" },
+                    { id: 4, name: "التعلم والذاكرة", icon: "📚" },
+                    { id: 5, name: "الذكاء والقدرات العقلية", icon: "💡" },
+                    { id: 6, name: "دافعية الإنسان وطرق تنميتها", icon: "🔥" },
+                    { id: 7, name: "الشخصية وأنواعها", icon: "👤" }
+                ],
+                "كتاب الأدب": [
+                    { id: 1, name: "الأدب في العصر الجاهلي", icon: "🏜️" },
+                    { id: 2, name: "الأدب في صدر الإسلام والعصر الأموي", icon: "🕌" },
+                    { id: 3, name: "الأدب في العصر العباسي", icon: "🏛️" },
+                    { id: 4, name: "موضوعات خاصة في العصر العباسي", icon: "📜" },
+                    { id: 5, name: "الأدب في العصر الأندلسي", icon: "🏰" },
+                    { id: 6, name: "الأدب في العصر الأيوبي والمملوكي", icon: "⚔️" },
+                    { id: 7, name: "الأدب العربي الحديث", icon: "🖋️" }
+                ],
+                "كتاب النحو والصرف وموسيقا الشعر": [
+                    { id: 1, name: "المفعول المطلق", icon: "📝" },
+                    { id: 2, name: "الممنوع من الصرف", icon: "🚫" },
+                    { id: 3, name: "الاستثناء", icon: "❗" },
+                    { id: 4, name: "الجمل التي لها محل من الإعراب", icon: "🔍" },
+                    { id: 5, name: "التعجب", icon: "😲" },
+                    { id: 6, name: "الإضافة", icon: "➕" },
+                    { id: 7, name: "موسيقا الشعر", icon: "🎵" }
+                ],
+                "التاريخ": [
+                    { id: 1, name: "حضارات عالمية", icon: "🌍" },
+                    { id: 2, name: "الحضارة العربية الإسلامية", icon: "🕌" },
+                    { id: 3, name: "الاستعمار الأوروبي للبلاد العربية", icon: "⚔️" },
+                    { id: 4, name: "حركات التحرر والاستقلال في الوطن العربي", icon: "🕊️" }
+                ],
+                "الفلسفة": [
+                    { id: 1, name: "ما الفلسفة", icon: "🤔" },
+                    { id: 2, name: "تاريخ الفلسفة", icon: "📜" },
+                    { id: 3, name: "نظرية المعرفة", icon: "🧠" },
+                    { id: 4, name: "المنطق والتفكير الناقد", icon: "💭" }
+                ]
+            }
+        };
+        
+        // بيانات بنوك الأسئلة
+        const questionBanks = {
+            "first": {
+                "العربية لغتي": {
+                    "القيم الإنسانية في القرآن": [
+                        { name: "بنك الأسئلة الأول - القيم الإنسانية في القرآن", url: "https://qahwaje280-commits.github.io/ch1-mn-alkyam/" },
+                        { name: "بنك الأسئلة الثاني - القيم الإنسانية في القرآن", url: "https://qahwaje280-commits.github.io/ch1-kyam/" }
+                    ]
+                }
+            },
+            "second": {
+                "العلوم الحياتية": {
+                    "كيمياء الحياة": [
+                        { name: "بنك الأسئلة الأول - كيمياء الحياة", url: "https://qahwaje280-commits.github.io/BB/?images=%7B" }
+                    ]
+                }
+            }
+        };
+        
+        // المتغيرات العامة
+        let currentPage = 'home';
+        let selectedGrade = '';
+        let selectedSubject = '';
+        let selectedUnit = '';
+        let currentStudent = {};
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isSystemActivated = false;
+        let activationCode = '';
+        
+        // وظائف التنقل بين الصفحات
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('subjects-page').classList.add('hidden');
+            document.getElementById('units-page').classList.add('hidden');
+            document.getElementById('math-page').classList.add('hidden');
+            document.getElementById('question-bank-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('results-page').classList.add('hidden');
+            
+            document.getElementById(pageId).classList.remove('hidden');
+            currentPage = pageId;
+        }
+        
+        function selectGrade(grade) {
+            selectedGrade = grade;
+            
+            // التحقق من تفعيل النظام
+            const savedActivation = localStorage.getItem('systemActivation');
+            if (savedActivation) {
+                const activationData = JSON.parse(savedActivation);
+                if (isValidActivationCode(activationData.code)) {
+                    isSystemActivated = true;
+                    activationCode = activationData.code;
+                    showSubjectsPage();
+                    return;
+                }
+            }
+            
+            // إذا لم يكن النظام مفعل، نذهب لصفحة التفعيل
+            showPage('login-page');
+        }
+        
+        function activateSystem() {
+            const codeInput = document.getElementById('activation-code').value.trim().toUpperCase();
+            const messageElement = document.getElementById('activation-message');
+            
+            if (!isValidActivationCode(codeInput)) {
+                messageElement.textContent = "كود التفعيل غير صحيح. يرجى استخدام كود يبدأ من ZARA100";
+                return;
+            }
+            
+            // حفظ تفعيل النظام
+            const activationData = {
+                code: codeInput,
+                activatedAt: new Date().toISOString(),
+                deviceId: generateDeviceId()
+            };
+            
+            localStorage.setItem('systemActivation', JSON.stringify(activationData));
+            isSystemActivated = true;
+            activationCode = codeInput;
+            
+            messageElement.textContent = "تم تفعيل النظام بنجاح!";
+            messageElement.style.color = "green";
+            
+            setTimeout(() => {
+                showSubjectsPage();
+            }, 1500);
+        }
+        
+        function isValidActivationCode(code) {
+            if (!code.startsWith('ZARA')) return false;
+            
+            const numberPart = code.substring(4);
+            if (!/^\d+$/.test(numberPart)) return false;
+            
+            const codeNumber = parseInt(numberPart);
+            return codeNumber >= 100;
+        }
+        
+        function generateDeviceId() {
+            // إنشاء معرف فريد للجهاز
+            return 'device_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now().toString(36);
+        }
+        
+        function showSubjectsPage() {
+            if (!isSystemActivated) {
+                showPage('login-page');
+                return;
+            }
+            
+            const title = document.getElementById('subjects-title');
+            const subtitle = document.getElementById('subjects-subtitle');
+            const container = document.getElementById('subjects-container');
+            
+            title.textContent = `مواد ${selectedGrade === 'first' ? 'أول ثانوي' : 'ثاني ثانوي'}`;
+            subtitle.textContent = `اختر المادة التي تريد أداء الاختبار فيها - كود التفعيل: ${activationCode}`;
+            
+            container.innerHTML = '';
+            
+            const subjects = subjectsData[selectedGrade];
+            subjects.forEach(subject => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.innerHTML = `
+                    <div class="subject-icon">${subject.icon}</div>
+                    <h3>${subject.name}</h3>
+                `;
+                card.addEventListener('click', () => selectSubject(subject));
+                container.appendChild(card);
+            });
+            
+            showPage('subjects-page');
+        }
+        
+        function selectSubject(subject) {
+            if (!isSystemActivated) {
+                showPage('login-page');
+                return;
+            }
+            
+            selectedSubject = subject;
+            
+            // إذا كانت المادة رياضيات للصف الثاني، نفتح صفحة الوحدات بدلاً من الرياضيات المتقدمة
+            if (subject.name === "الرياضيات" && selectedGrade === "second") {
+                showUnitsPage(subject);
+                return;
+            }
+            
+            // للمواد الأخرى، نفتح صفحة الوحدات إذا كانت متاحة
+            const subjectUnits = unitsData[selectedGrade][subject.name];
+            if (subjectUnits && subjectUnits.length > 0) {
+                showUnitsPage(subject);
+            } else {
+                // إذا لم تكن هناك وحدات، نعرض رسالة أن المحتوى قيد التطوير
+                alert(`محتويات مادة ${subject.name} قيد التطوير حالياً. سيتم إضافتها قريباً.`);
+            }
+        }
+        
+        function showUnitsPage(subject) {
+            if (!isSystemActivated) {
+                showPage('login-page');
+                return;
+            }
+            
+            selectedSubject = subject;
+            
+            const title = document.getElementById('units-title');
+            const subtitle = document.getElementById('units-subtitle');
+            const container = document.getElementById('units-list');
+            
+            title.textContent = `وحدات ${subject.name}`;
+            subtitle.textContent = `اختر الوحدة التي تريد دراستها - كود التفعيل: ${activationCode}`;
+            
+            container.innerHTML = '';
+            
+            // الحصول على وحدات المادة المحددة
+            const subjectUnits = unitsData[selectedGrade][subject.name] || [];
+            
+            if (subjectUnits.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; width: 100%;">
+                        <h3>لا توجد وحدات متاحة حالياً</h3>
+                        <p>سيتم إضافة وحدات هذه المادة قريباً</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            subjectUnits.forEach(unit => {
+                const circle = document.createElement('div');
+                circle.className = `unit-circle`;
+                circle.innerHTML = `
+                    <div class="unit-icon">${unit.icon}</div>
+                    <div class="unit-title">${unit.name}</div>
+                `;
+                circle.addEventListener('click', () => selectUnit(unit));
+                container.appendChild(circle);
+            });
+            
+            showPage('units-page');
+        }
+        
+        function selectUnit(unit) {
+            selectedUnit = unit;
+            
+            // إذا كانت الوحدة تابعة للرياضيات، نفتح صفحة الرياضيات المتقدمة
+            if (selectedSubject.name === "الرياضيات" && selectedGrade === "second") {
+                showMathPage();
+                return;
+            }
+            
+            // إذا كانت الوحدة تحتوي على بنك أسئلة، نفتح صفحة بنك الأسئلة
+            if (unit.hasQuestionBank) {
+                showQuestionBankPage();
+                return;
+            }
+            
+            // هنا يمكن توجيه المستخدم إلى محتوى الوحدة
+            alert(`سيتم توجيهك إلى محتوى وحدة "${unit.name}" في مادة ${selectedSubject.name}.`);
+        }
+        
+        function showQuestionBankPage() {
+            if (!isSystemActivated) {
+                showPage('login-page');
+                return;
+            }
+            
+            const title = document.getElementById('question-bank-title');
+            const subtitle = document.getElementById('question-bank-subtitle');
+            const unitTitle = document.getElementById('question-bank-unit');
+            const linksContainer = document.getElementById('question-bank-links');
+            
+            title.textContent = `بنك أسئلة ${selectedSubject.name}`;
+            subtitle.textContent = `الصف ${selectedGrade === 'first' ? 'أول' : 'ثاني'} ثانوي - كود التفعيل: ${activationCode}`;
+            unitTitle.textContent = `بنك الأسئلة لوحدة ${selectedUnit.name}`;
+            
+            linksContainer.innerHTML = '';
+            
+            // الحصول على بنوك الأسئلة للوحدة المحددة
+            const banks = questionBanks[selectedGrade]?.[selectedSubject.name]?.[selectedUnit.name] || [];
+            
+            if (banks.length === 0) {
+                linksContainer.innerHTML = `
+                    <div style="text-align: center; padding: 20px; background-color: var(--light-orange); border-radius: 8px;">
+                        <h4>لا توجد بنوك أسئلة متاحة حالياً</h4>
+                        <p>سيتم إضافة بنوك الأسئلة لهذه الوحدة قريباً</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            banks.forEach(bank => {
+                const link = document.createElement('a');
+                link.href = bank.url;
+                link.target = '_blank';
+                link.className = 'question-bank-link';
+                link.textContent = bank.name;
+                linksContainer.appendChild(link);
+            });
+            
+            showPage('question-bank-page');
+        }
+        
+        function showMathPage() {
+            if (!isSystemActivated) {
+                showPage('login-page');
+                return;
+            }
+            
+            showPage('math-page');
+        }
+        
+        function openMathTab(tabName) {
+            // إخفاء جميع محتويات التبويبات
+            const tabPanes = document.getElementsByClassName('tab-pane');
+            for (let i = 0; i < tabPanes.length; i++) {
+                tabPanes[i].classList.remove('active');
+            }
+            
+            // إزالة النشاط من جميع أزرار التبويبات
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // إظهار محتوى التبويب المحدد وإضافة النشاط للزر
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        function goToUnitsPage() {
+            showUnitsPage(selectedSubject);
+        }
+        
+        function goToSubjectsPage() {
+            showSubjectsPage();
+        }
+        
+        function goToHomePage() {
+            showPage('home-page');
+        }
+        
+        // التحقق من التفعيل عند تحميل الصفحة
+        window.onload = function() {
+            const savedActivation = localStorage.getItem('systemActivation');
+            if (savedActivation) {
+                const activationData = JSON.parse(savedActivation);
+                if (isValidActivationCode(activationData.code)) {
+                    isSystemActivated = true;
+                    activationCode = activationData.code;
+                }
+            }
+        };
+    </script>
+</body>
+</html>
